@@ -22,7 +22,8 @@
 <link rel="artifact-thumbnail" href="img/sobre.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/sol.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: tierna y elegante, como papelería fina; mucho aire
    IDEA: invitación de papel — sobre lacrado, papel de algodón, ilustración en acuarela y tinta
@@ -37,13 +38,14 @@ body{margin:0;background:#e9e4da;color:var(--navy2);font:18px/1.6 "Cormorant Gar
 body.locked{overflow:hidden;height:100svh}
 img{display:block;max-width:100%}
 .defs{position:absolute;width:0;height:0;overflow:hidden}
-.script{font-family:"Pinyon Script",cursive;font-weight:400;line-height:1.05;margin:0}
+.script{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.05;margin:0}
 .caps{font-family:Cinzel,serif;letter-spacing:.2em;font-size:13px;margin:0}
 .grain{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .3 0 0 0 0 .26 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* ---------- ilustración acuarela + tinta ---------- */
-.art{display:block;width:100%;height:auto;overflow:visible}
-.art .wash{mix-blend-mode:multiply;opacity:0;transform:scale(.94);transform-origin:20% 20%;filter:blur(0);transition:opacity 1.6s ease,transform 2s var(--out)}
+.art{position:relative;display:block;width:100%}
+.art svg{display:block;width:100%;height:auto;overflow:visible}
+.art .wash{position:absolute;inset:0;height:100%;opacity:0;transform:scale(.94);transform-origin:20% 20%;transition:opacity 1.6s ease,transform 2s var(--out);will-change:opacity,transform}
 .art .d{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.9s var(--inout);transition-delay:calc(min(var(--i),70) * 22ms + .25s)}
 .art .dots{opacity:0;transition:opacity 1.2s ease 1.6s}
 .art.in .wash{opacity:1;transform:none}
@@ -79,7 +81,7 @@ img{display:block;max-width:100%}
 #intro .corner.br{bottom:-30px;right:-40px}
 .i-wrap{position:relative;z-index:2;width:min(84vw,370px);text-align:center}
 .i-kick{color:var(--muted);letter-spacing:.34em;opacity:0;transform:translateY(10px);animation:up 1s var(--out) .5s forwards}
-.i-name{font-size:clamp(84px,25vw,116px);color:var(--navy2);margin:-4px 0 10px;opacity:0;filter:blur(8px);transform:translateY(12px);animation:up 1.3s var(--out) .7s forwards}
+.i-name{font-size:clamp(84px,25vw,116px);color:var(--navy2);margin:14px 0 10px;opacity:0;filter:blur(8px);transform:translateY(12px);animation:up 1.3s var(--out) .7s forwards}
 @keyframes up{to{opacity:1;filter:blur(0);transform:none}}
 .env{position:relative;width:100%;aspect-ratio:1.42;perspective:1400px;opacity:0;transform:translateY(24px) scale(.97);animation:up 1.2s var(--out) .95s forwards}
 .e-back,.e-front,.letter,.e-flap{position:absolute}
@@ -96,7 +98,7 @@ img{display:block;max-width:100%}
 .env.open .e-flap{transform:rotateX(180deg)}
 .env.back .e-flap{z-index:1}
 .env.out .letter{transform:translateY(-56%)}
-.e-to{position:absolute;left:0;right:0;bottom:4%;margin:0;z-index:3;font-family:"Pinyon Script",cursive;font-size:clamp(22px,6.5vw,28px);color:#dfe6f2;pointer-events:none;transition:opacity .4s ease}
+.e-to{position:absolute;left:0;right:0;bottom:4%;margin:0;z-index:3;font-family:"Great Vibes",cursive;font-size:clamp(22px,6.5vw,28px);color:#dfe6f2;pointer-events:none;transition:opacity .4s ease}
 .env.open .e-to{opacity:0}
 .seal{position:absolute;z-index:6;left:50%;top:57%;width:76px;height:76px;margin:-38px 0 0 -38px;border:0;padding:0;background:none;cursor:pointer;border-radius:50%;transition:transform .16s ease-out,opacity .45s ease;filter:drop-shadow(0 6px 8px rgba(8,20,50,.45))}
 .seal:active{transform:scale(.94)}
@@ -159,7 +161,7 @@ html.og .seal::after,html.og .seal .sheen{display:none}
 @keyframes float{from{transform:translateX(-110%)}to{transform:translateX(var(--to))}}
 .h-txt{position:relative;z-index:2;text-align:center;padding:clamp(64px,12svh,104px) 26px 0;will-change:transform,opacity}
 .h-kick{letter-spacing:.36em;font-size:14px;color:#e9f0fb;text-shadow:0 1px 10px rgba(10,30,80,.5)}
-.h-name{font-size:clamp(108px,35vw,170px);color:#fff;margin:4px 0 -10px;text-shadow:0 6px 26px rgba(10,30,80,.4)}
+.h-name{font-size:clamp(108px,35vw,170px);color:#fff;margin:18px 0 -10px;text-shadow:0 6px 26px rgba(10,30,80,.4)}
 .h-sur{font-family:Cinzel,serif;font-size:16px;margin:0;color:#f2f6fd;text-shadow:0 1px 10px rgba(10,30,80,.5);letter-spacing:.42em;padding-left:.42em}
 .phrase{font-style:italic;font-size:clamp(19px,5vw,22px);line-height:1.5;max-width:29ch;margin:22px auto 0;color:#f6f9ff;text-wrap:balance;text-shadow:0 1px 14px rgba(10,30,80,.55)}
 .h-orn{width:150px;margin:18px auto 0}
@@ -544,7 +546,7 @@ function makeArt(seed,opts={}){
   rose(74,70,40);
   rose(214,176,17);
   for(let k=0;k<22;k++){const a=r()*1.57,dd=110+r()*150;D+=`<circle cx="${f(Math.cos(a)*dd)}" cy="${f(Math.sin(a)*dd)}" r="${f(.8+r()*1.3)}"/>`;}
-  return `<svg class="art" viewBox="-10 -10 320 320" aria-hidden="true"><g class="wash" filter="url(#wash)">${W}</g><g fill="none" stroke="${INK}" stroke-width=".95" stroke-opacity=".82" stroke-linecap="round" stroke-linejoin="round">${I}</g><g class="dots" fill="${INK}" opacity=".7">${D}</g></svg>`;
+  return `<div class="art"><svg class="wash" viewBox="-10 -10 320 320" aria-hidden="true"><g>${W}</g></svg><svg viewBox="-10 -10 320 320" aria-hidden="true"><g fill="none" stroke="${INK}" stroke-width=".95" stroke-opacity=".82" stroke-linecap="round" stroke-linejoin="round">${I}</g><g class="dots" fill="${INK}" opacity=".7">${D}</g></svg></div>`;
 }
 function makeDivider(light){
   const r=rng(light?5:3);let I='',i=0;const col=light?'#ffffff':INK;
@@ -567,7 +569,7 @@ function makeWreath(){
         W+=`<path d="${leafD(len,len*.36)}" transform="translate(${f(x+1)} ${f(y+1)}) rotate(${f(ang)})" fill="#8fa9bc" fill-opacity=".4"/>`;
         ink(leafD(len,len*.34),`translate(${f(x)} ${f(y)}) rotate(${f(ang)})`);});}});
   W+=`<path d="${blobD(75,75,40,r)}" fill="#b8ccf0" fill-opacity=".35"/>`;
-  return `<svg class="art" viewBox="0 0 150 150" aria-hidden="true"><g class="wash" filter="url(#wash)">${W}</g><g fill="none" stroke="${INK}" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">${I}</g></svg>`;
+  return `<div class="art"><svg class="wash" viewBox="0 0 150 150" aria-hidden="true"><g>${W}</g></svg><svg viewBox="0 0 150 150" aria-hidden="true"><g fill="none" stroke="${INK}" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">${I}</g></svg></div>`;
 }
 function makeGarland(){
   let s='';const r=rng(29);
