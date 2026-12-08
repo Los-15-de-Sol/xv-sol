@@ -8,15 +8,18 @@
 <meta name="description" content="Sábado 26 de diciembre · Salón Pie Pequeño. ¡Te espero para celebrar mis 15!">
 <meta property="og:title" content="Mis XV · Sol Cornejo">
 <meta property="og:description" content="Sábado 26 de diciembre · Salón Pie Pequeño. ¡Te espero para celebrar mis 15!">
-<meta property="og:image" content="https://los-15-de-sol.github.io/xv-sol/img/thumb.jpg">
+<meta property="og:image" content="https://los-15-de-sol.github.io/xv-sol/img/sobre.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Sobre azul con sello plateado: Mis XV años, Sol">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://los-15-de-sol.github.io/xv-sol/">
 <meta property="og:locale" content="es_UY">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
+<script>if(/[?&]og\b/.test(location.search))document.documentElement.classList.add('og')</script>
 <meta name="theme-color" content="#f7f4ee">
-<link rel="artifact-thumbnail" href="img/thumb.jpg">
+<link rel="artifact-thumbnail" href="img/sobre.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
@@ -97,6 +100,21 @@ img{display:block;max-width:100%}
 .env.open .e-to{opacity:0}
 .seal{position:absolute;z-index:6;left:50%;top:57%;width:76px;height:76px;margin:-38px 0 0 -38px;border:0;padding:0;background:none;cursor:pointer;border-radius:50%;transition:transform .16s ease-out,opacity .45s ease;filter:drop-shadow(0 6px 8px rgba(8,20,50,.45))}
 .seal:active{transform:scale(.94)}
+.og-date{display:none}
+/* modo foto para la vista previa de WhatsApp (?og) */
+html.og #intro .corner{width:430px}
+html.og #intro .corner.tl{top:auto;bottom:-90px;left:-90px;width:330px;transform:scaleY(-1)}
+html.og .i-wrap{width:1060px;display:grid;grid-template-columns:1fr 620px;grid-template-rows:auto auto auto auto;column-gap:40px;align-items:center;text-align:center}
+html.og .i-kick{grid-column:1;grid-row:1;align-self:end;font-size:17px}
+html.og .i-name{grid-column:1;grid-row:2;font-size:170px;margin:-10px 0 0}
+html.og .og-date{display:block;grid-column:1;grid-row:3;align-self:start;font-size:16px;color:var(--navy2);letter-spacing:.3em}
+html.og .hint{grid-column:1;grid-row:4;align-self:start;margin:14px 0 0;font-size:22px}
+html.og #stage{grid-column:2;grid-row:1/5}
+html.og .seal{transform:scale(1.55)}
+html.og .e-to{font-size:40px}
+html.og *,html.og *::before,html.og *::after{animation:none!important;transition:none!important}
+html.og .i-kick,html.og .i-name,html.og .env,html.og .hint{opacity:1;filter:none;transform:none}
+html.og .seal::after,html.og .seal .sheen{display:none}
 .seal svg{width:100%;height:100%;overflow:visible}
 .seal::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(255,255,255,.75);animation:ring 2.4s var(--out) infinite 2s;opacity:0}
 @keyframes ring{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.5);opacity:0}}
@@ -324,6 +342,7 @@ html.js .hero .rv{transform:translateY(16px)}
     </div>
     </div>
     <p class="hint">Tocá el sello para abrir</p>
+    <p class="caps og-date">SÁBADO 26 · 12 · 2026</p>
   </div>
 </div>
 
@@ -579,7 +598,7 @@ $('#garland').innerHTML=makeGarland();
 /* sello de lacre plateado */
 (()=>{const r=rng(11);let p='';for(let i=0;i<=40;i++){const a=i/40*Math.PI*2,R=31+r()*3;p+=(i?'L':'M')+f(Math.cos(a)*R)+' '+f(Math.sin(a)*R);}
   const emb=(fill,stroke,dx)=>`<g transform="translate(${-17+dx} ${-18+dx}) scale(.34)"><path d="${WU}" fill="${fill}" stroke="${stroke}" stroke-width="2"/><path d="${WL}" fill="${fill}" stroke="${stroke}" stroke-width="2"/><g transform="matrix(-1 0 0 1 100 0)"><path d="${WU}" fill="${fill}" stroke="${stroke}" stroke-width="2"/><path d="${WL}" fill="${fill}" stroke="${stroke}" stroke-width="2"/></g><ellipse cx="50" cy="42" rx="2.4" ry="11" fill="${stroke}"/></g>`;
-  $('svg.defs defs').insertAdjacentHTML('beforeend',`<symbol id="sealSym" viewBox="-40 -40 80 80"><path d="${p}Z" fill="url(#sealG)" stroke="#8792a8" stroke-width=".6"/><circle r="24" fill="none" stroke="#8d98ad" stroke-width="1.2"/><circle r="22.5" fill="none" stroke="#fbfcfe" stroke-width=".6"/>${emb('#8a95aa','#8a95aa',1.2)}${emb('#eef1f6','#a9b3c4',0)}<text y="20" text-anchor="middle" font-family="Cinzel,serif" font-size="6.5" letter-spacing="1.5" fill="#7d889e">XV</text></symbol>`);})();
+  $$('.seal .half svg').forEach(s=>s.innerHTML=`<path d="${p}Z" fill="url(#sealG)" stroke="#8792a8" stroke-width=".6"/><circle r="24" fill="none" stroke="#8d98ad" stroke-width="1.2"/><circle r="22.5" fill="none" stroke="#fbfcfe" stroke-width=".6"/>${emb('#8a95aa','#8a95aa',1.2)}${emb('#eef1f6','#a9b3c4',0)}<text y="20" text-anchor="middle" font-family="Cinzel,serif" font-size="6.5" letter-spacing="1.5" fill="#7d889e">XV</text>`);})();
 /* brillitos */
 function glitter(box,n){const r=rng(n*13);let h='';
   for(let i=0;i<n;i++){const dot=r()<.5;h+=`<i class="spk${dot?' dot':''}" style="left:${f(r()*100)}%;top:${f(r()*100)}%;--s:${f(dot?2+r()*2:6+r()*8)}px;--t:${f(2.4+r()*3)}s;--dl:${f(-r()*5)}s;--o:${(.45+r()*.5).toFixed(2)}"></i>`;}
