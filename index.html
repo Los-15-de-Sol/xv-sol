@@ -81,7 +81,7 @@ img{display:block;max-width:100%}
 #intro .corner.br{bottom:-30px;right:-40px}
 .i-wrap{position:relative;z-index:2;width:min(84vw,370px);text-align:center}
 .i-kick{color:var(--muted);letter-spacing:.34em;opacity:0;transform:translateY(10px);animation:up 1s var(--out) .5s forwards}
-.i-name{font-size:clamp(84px,25vw,116px);color:var(--navy2);margin:14px 0 10px;opacity:0;filter:blur(8px);transform:translateY(12px);animation:up 1.3s var(--out) .7s forwards}
+.i-name{font-size:clamp(80px,23vw,110px);line-height:1.25;color:var(--navy2);margin:6px 0 4px;opacity:0;filter:blur(8px);transform:translateY(12px);animation:up 1.3s var(--out) .7s forwards}
 @keyframes up{to{opacity:1;filter:blur(0);transform:none}}
 .env{position:relative;width:100%;aspect-ratio:1.42;perspective:1400px;opacity:0;transform:translateY(24px) scale(.97);animation:up 1.2s var(--out) .95s forwards}
 .e-back,.e-front,.letter,.e-flap{position:absolute}
@@ -161,7 +161,7 @@ html.og .seal::after,html.og .seal .sheen{display:none}
 @keyframes float{from{transform:translateX(-110%)}to{transform:translateX(var(--to))}}
 .h-txt{position:relative;z-index:2;text-align:center;padding:clamp(64px,12svh,104px) 26px 0;will-change:transform,opacity}
 .h-kick{letter-spacing:.36em;font-size:14px;color:#e9f0fb;text-shadow:0 1px 10px rgba(10,30,80,.5)}
-.h-name{font-size:clamp(108px,35vw,170px);color:#fff;margin:18px 0 -10px;text-shadow:0 6px 26px rgba(10,30,80,.4)}
+.h-name{font-size:clamp(100px,31vw,160px);line-height:1.3;color:#fff;margin:clamp(18px,4svh,34px) 0 -6px;text-shadow:0 6px 26px rgba(10,30,80,.4)}
 .h-sur{font-family:Cinzel,serif;font-size:16px;margin:0;color:#f2f6fd;text-shadow:0 1px 10px rgba(10,30,80,.5);letter-spacing:.42em;padding-left:.42em}
 .phrase{font-style:italic;font-size:clamp(19px,5vw,22px);line-height:1.5;max-width:29ch;margin:22px auto 0;color:#f6f9ff;text-wrap:balance;text-shadow:0 1px 14px rgba(10,30,80,.55)}
 .h-orn{width:150px;margin:18px auto 0}
@@ -245,7 +245,7 @@ h2.script{font-size:clamp(54px,15.5vw,70px);color:var(--navy2);margin:18px 0 8px
 .arch .ph img{width:100%;height:100%;object-fit:cover;object-position:59% 38%;transform:scale(1.2);transition:transform 2.2s var(--out)}
 .arch.in .ph{clip-path:inset(0 0 0 0 round 999px 999px 8px 8px)}
 .arch.in .ph img{transform:scale(1)}
-.sign{font-size:clamp(90px,26vw,118px);color:var(--navy2);margin:22px 0 0;clip-path:inset(0 100% 0 0);transition:clip-path 1.8s var(--inout) .3s;display:inline-block;padding:0 14px}
+.sign{font-size:clamp(84px,24vw,112px);line-height:1.1;color:var(--navy2);margin:6px 0 0;clip-path:inset(0 100% 0 0);transition:clip-path 1.8s var(--inout) .3s;display:inline-block;padding:.3em .3em .2em}
 .sign.in{clip-path:inset(0 0 0 0)}
 .dress{font-size:clamp(28px,8vw,34px);font-weight:500;color:var(--navy);margin:2px 0 0;letter-spacing:.02em}
 .acct{position:relative;max-width:320px;margin:28px auto 0;padding:26px 22px 22px;border-radius:18px;background:rgba(255,255,255,.78);border:1px solid #d6deec;box-shadow:0 18px 36px -22px rgba(15,34,80,.45);display:grid;justify-items:center;gap:4px}
